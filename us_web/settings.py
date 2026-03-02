@@ -26,7 +26,7 @@ SECRET_KEY = 'django-insecure-rvo9!q+$yq$lmke3o96*(8vmb*x^ra3qard0^h@#-wwzmmms!0
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['zentronix.onrender.com']
 
 
 # Application definition
