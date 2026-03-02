@@ -1,0 +1,291 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Zentronix</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <a href="#home">
+                <img src="{% static 'images/logo.png' %}" alt="Zentronix Logo">
+            </a>
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#projects">Projects</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+
+            <button class="btn-primary">
+                <a href="#contact" style="color:white;text-decoration:none;">
+                    Get in Touch
+                </a>
+            </button>
+        </nav>
+    </header>
+
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+
+        <div class="hero-text">
+
+            <h1>
+                Modern Websites and Apps for
+                <span>Growing Businesses</span>
+            </h1>
+
+            <p>
+                We help businesses build fast, scalable,
+                and professional digital solutions.
+            </p>
+
+            <div class="hero-buttons">
+                <button class="btn-primary">View Projects</button>
+                <button class="btn-outline">Contact Us</button>
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+            <img src="{% static 'images/hero.jpg' %}">
+        </div>
+
+    </section>
+
+
+
+    <!-- SERVICES -->
+    <section class="services" id="services">
+
+        <h2>Our Services</h2>
+
+        <p class="subtitle">
+            Comprehensive digital solutions
+        </p>
+
+        <div class="service-grid">
+
+            <div class="card">
+                <i class="fa-solid fa-code"></i>
+                <h3>Website Development</h3>
+                <p>Modern responsive websites</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-mobile-screen"></i>
+                <h3>Mobile Apps</h3>
+                <p>Android and iOS apps</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-database"></i>
+                <h3>Backend</h3>
+                <p>Secure backend systems</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-cube"></i>
+                <h3>Custom Software</h3>
+                <p>Custom solutions</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- PROJECTS -->
+    <section class="projects" id="projects">
+
+        <h2>Our Work</h2>
+
+        <div class="project-grid">
+
+            <div class="project-card">
+                <img src="{% static 'images/clinic.jpg' %}">
+                <h3>Clinic Website</h3>
+            </div>
+
+            <div class="project-card">
+                <img src="{% static 'images/gym.jpg' %}">
+                <h3>Gym Website</h3>
+            </div>
+
+            <div class="project-card">
+                <img src="{% static 'images/restaurant.jpg' %}">
+                <h3>Restaurant Website</h3>
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+
+        <div class="about-img">
+            <img src="{% static 'images/team.jpg' %}">
+        </div>
+
+        <div class="about-text">
+
+            <h2>About Us</h2>
+
+            <ul>
+                <li>Quality Work</li>
+                <li>Modern Tech</li>
+                <li>Fast Delivery</li>
+            </ul>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- CONTACT -->
+    <section class="contact-section" id="contact">
+
+        <div class="contact-header">
+
+            <h2>Get in Touch</h2>
+
+            <p>
+                Ready to start your project?
+                Contact us today for a free consultation
+            </p>
+
+        </div>
+
+
+
+        <div class="contact-container">
+
+
+            <!-- LEFT SIDE FORM -->
+            <form method="POST" class="contact-form">
+
+                {% csrf_token %}
+
+                {% if success %}
+                <p style="color:green;font-weight:bold;margin-bottom:15px;">
+                    Message sent successfully!
+                </p>
+                {% endif %}
+
+
+                <h3>Send us a Message</h3>
+
+                <label>Your Name</label>
+                <input type="text" name="name" placeholder="John Doe" required>
+
+
+                <label>Email Address</label>
+                <input type="email" name="email" placeholder="john@example.com" required>
+
+
+                <label>Message</label>
+                <textarea name="message" rows="5" placeholder="Tell us about your project..." required></textarea>
+
+
+                <button type="submit" class="btn-primary">
+                    Send Message
+                </button>
+
+            </form>
+
+
+
+            <!-- RIGHT SIDE CONTACT INFO -->
+            <div class="contact-info">
+
+
+                <h3>Contact Information</h3>
+
+
+                <!-- WhatsApp -->
+                <a href="https://wa.me/916354398083" target="_blank" style="text-decoration:none;color:inherit;">
+
+                    <div class="whatsapp-card">
+
+                        <div class="whatsapp-icon">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+
+                        <div>
+
+                            <h4 style="color:white;">
+                                WhatsApp (Fastest)
+                            </h4>
+
+                            <p style="color:white;">
+                                Click to chat instantly
+                            </p>
+
+                            <strong style="color:white;">
+                                +91 63543 98083
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+
+
+                <!-- Phone -->
+                <div class="info-box">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>+91 63543 98083</span>
+                </div>
+
+
+                <!-- Email -->
+                <div class="info-box">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>contact@softwarecompany.com</span>
+                </div>
+
+
+                <!-- Location -->
+                <div class="info-box">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Gujarat, India</span>
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 SoftwareCompany</p>
+    </footer>
+
+
+</body>
+
+</html>
