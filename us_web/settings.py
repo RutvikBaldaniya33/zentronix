@@ -12,6 +12,18 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 
 import os
 from pathlib import Path
+import os
+
+from django.contrib.auth import get_user_model
+
+def create_superuser():
+    User = get_user_model()
+    if not User.objects.filter(username=os.environ.get("DJANGO_SUPERUSER_USERNAME")).exists():
+        User.objects.create_superuser(
+            os.environ.get("DJANGO_SUPERUSER_USERNAME"),
+            os.environ.get("DJANGO_SUPERUSER_EMAIL"),
+            os.environ.get("DJANGO_SUPERUSER_PASSWORD")
+        )
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
